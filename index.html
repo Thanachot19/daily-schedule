@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="ตารางเวลาใช้ชีวิตประจำวัน แยกวันเรียน วันเสาร์ และวันอาทิตย์ พร้อมเช็กลิสต์และตัวเลือกความหนักในการออกกำลังกาย" />
+  <meta name="description" content="ตารางเวลาใช้ชีวิตประจำวัน แยกวันเรียน วันเสาร์ และวันอาทิตย์ พร้อมเช็กลิสต์ ตัวจับเวลาออกกำลังกาย และตัวเลือกความหนัก" />
   <meta name="theme-color" content="#4f46e5" id="theme-color-meta" />
 
   <!-- Mobile Web App / Add to Home Screen -->
@@ -16,7 +16,7 @@
   <link rel="apple-touch-icon" href="./icon.svg" />
   <link rel="manifest" href="./manifest.json" />
 
-  <!-- Thai Google Font (clean modern readability) -->
+  <!-- Thai Google Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -36,9 +36,10 @@
       --primary: #4f46e5;
       --primary-hover: #4338ca;
       --primary-fg: #ffffff;
-      --primary-soft: rgba(79, 70, 229, 0.10);
+      --primary-soft: rgba(79, 70, 229, 0.09);
       --success: #059669;
-      --shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 12px rgba(15, 23, 42, 0.03);
+      --success-soft: rgba(16, 185, 129, 0.12);
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
 
       --c-sleep: #6366f1;
       --c-study: #0ea5e9;
@@ -61,9 +62,10 @@
         --primary: #818cf8;
         --primary-hover: #a5b4fc;
         --primary-fg: #0f172a;
-        --primary-soft: rgba(129, 140, 248, 0.15);
+        --primary-soft: rgba(129, 140, 248, 0.14);
         --success: #34d399;
-        --shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 6px 16px rgba(0, 0, 0, 0.2);
+        --success-soft: rgba(52, 211, 153, 0.14);
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.28), 0 6px 16px rgba(0, 0, 0, 0.18);
 
         --c-sleep: #818cf8;
         --c-study: #38bdf8;
@@ -86,9 +88,10 @@
       --primary: #818cf8;
       --primary-hover: #a5b4fc;
       --primary-fg: #0f172a;
-      --primary-soft: rgba(129, 140, 248, 0.15);
+      --primary-soft: rgba(129, 140, 248, 0.14);
       --success: #34d399;
-      --shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 6px 16px rgba(0, 0, 0, 0.2);
+      --success-soft: rgba(52, 211, 153, 0.14);
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.28), 0 6px 16px rgba(0, 0, 0, 0.18);
 
       --c-sleep: #818cf8;
       --c-study: #38bdf8;
@@ -116,10 +119,19 @@
     .container {
       max-width: 760px;
       margin: 0 auto;
-      padding: max(20px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom));
+      padding: max(18px, env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
+    }
+
+    .nowrap {
+      white-space: nowrap;
+    }
+
+    .mono {
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     /* Header */
@@ -128,11 +140,7 @@
       flex-wrap: wrap;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 12px;
-    }
-
-    .nowrap {
-      white-space: nowrap;
+      gap: 10px 12px;
     }
 
     .meta-row {
@@ -144,13 +152,8 @@
       color: var(--muted);
     }
 
-    .mono {
-      font-variant-numeric: tabular-nums;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    }
-
     h1 {
-      margin: 2px 0 4px;
+      margin: 2px 0 3px;
       font-size: clamp(22px, 5vw, 28px);
       font-weight: 700;
       letter-spacing: -0.02em;
@@ -160,7 +163,7 @@
 
     .subtitle {
       margin: 0;
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--muted);
       line-height: 1.6;
     }
@@ -208,7 +211,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 16px;
+      padding: 15px 16px;
       box-shadow: var(--shadow);
     }
 
@@ -268,6 +271,100 @@
       box-shadow: 0 2px 6px rgba(79, 70, 229, 0.25);
     }
 
+    /* Now Hero Banner */
+    .now-hero {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: linear-gradient(135deg, var(--primary-soft), var(--card));
+      border: 1px solid var(--primary);
+      border-radius: 16px;
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (min-width: 560px) {
+      .now-hero {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 20px;
+      }
+    }
+
+    .now-hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 8px;
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    .now-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: var(--primary-fg);
+      font-weight: 600;
+      font-size: 11.5px;
+      white-space: nowrap;
+    }
+
+    .now-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: currentColor;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    .now-hero-title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--fg);
+    }
+
+    .now-hero-time {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .now-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: var(--primary-fg);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 11px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .now-btn:hover {
+      opacity: 0.92;
+    }
+
+    .now-btn.done {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
     /* Progress & Breakdown */
     .progress-top {
       display: flex;
@@ -299,6 +396,21 @@
       transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    .progress-fill.complete {
+      background: linear-gradient(90deg, var(--c-workout), var(--c-study));
+    }
+
+    .celebrate {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--success-soft);
+      color: var(--success);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+    }
+
     .breakdown {
       margin-top: 14px;
       padding-top: 12px;
@@ -319,15 +431,9 @@
       white-space: nowrap;
     }
 
-    .active-now {
-      color: var(--primary);
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
     .stacked-bar {
       width: 100%;
-      height: 12px;
+      height: 11px;
       border-radius: 999px;
       overflow: hidden;
       display: flex;
@@ -351,8 +457,8 @@
     }
 
     .swatch {
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       border-radius: 3px;
       flex-shrink: 0;
     }
@@ -483,40 +589,40 @@
     }
 
     .item {
+      position: relative;
       display: flex;
       align-items: flex-start;
       gap: 12px;
-      padding: 14px 15px;
+      padding: 13px 14px 13px 16px;
       border-radius: 14px;
       border: 1px solid var(--border);
+      border-left: 4px solid var(--item-color, var(--border));
       background: var(--card);
       box-shadow: var(--shadow);
-      cursor: pointer;
-      user-select: none;
-      transition: border-color 0.15s ease, opacity 0.2s ease, transform 0.1s ease;
+      transition: border-color 0.15s ease, opacity 0.2s ease, box-shadow 0.15s ease;
     }
 
     .item:hover {
-      border-color: var(--primary);
-    }
-
-    .item:active {
-      transform: scale(0.995);
+      border-top-color: var(--primary);
+      border-right-color: var(--primary);
+      border-bottom-color: var(--primary);
     }
 
     .item.is-active {
-      border-color: var(--primary);
+      border-top-color: var(--primary);
+      border-right-color: var(--primary);
+      border-bottom-color: var(--primary);
       box-shadow: 0 0 0 2px var(--primary-soft), var(--shadow);
     }
 
     .item.is-checked {
-      opacity: 0.62;
+      opacity: 0.58;
     }
 
     .item input[type="checkbox"] {
-      margin-top: 3px;
-      width: 19px;
-      height: 19px;
+      margin-top: 2px;
+      width: 20px;
+      height: 20px;
       accent-color: var(--primary);
       cursor: pointer;
       flex-shrink: 0;
@@ -527,12 +633,19 @@
       min-width: 0;
     }
 
+    .item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
     .item-meta {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px 8px;
-      margin-bottom: 4px;
+      gap: 5px 8px;
+      margin-bottom: 3px;
     }
 
     .time-range {
@@ -545,7 +658,7 @@
     .tag {
       font-size: 11.5px;
       font-weight: 500;
-      padding: 2px 8px;
+      padding: 1px 8px;
       border-radius: 999px;
       background: var(--bg);
       border: 1px solid var(--border);
@@ -560,7 +673,7 @@
     }
 
     .now-badge {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       color: var(--success);
       white-space: nowrap;
@@ -570,12 +683,38 @@
       font-size: 14.5px;
       font-weight: 600;
       color: var(--fg);
-      margin-bottom: 3px;
+      cursor: pointer;
     }
 
     .item.is-checked .item-title {
       text-decoration: line-through;
       color: var(--muted);
+    }
+
+    .expand-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 4px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .expand-btn:hover {
+      color: var(--fg);
+      border-color: var(--primary);
+    }
+
+    .item-details {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
     }
 
     .item-desc {
@@ -589,7 +728,75 @@
       margin: 5px 0 0;
       font-size: 12px;
       color: var(--fg);
-      opacity: 0.82;
+      opacity: 0.85;
+    }
+
+    /* Built-in Workout Timer */
+    .timer-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .timer-left {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .timer-display {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--fg);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .timer-status {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .timer-status.done {
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .timer-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .timer-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .timer-btn.primary {
+      background: var(--c-workout);
+      border-color: var(--c-workout);
+      color: #06281c;
+    }
+
+    .timer-btn:hover {
+      opacity: 0.9;
     }
 
     /* Note */
@@ -621,6 +828,7 @@
       font-size: 12px;
       color: var(--muted);
       padding-bottom: 10px;
+      line-height: 1.6;
     }
   </style>
 </head>
@@ -650,7 +858,10 @@
       <button data-day="sunday" type="button" role="tab" class="day-tab">วันอาทิตย์</button>
     </div>
 
-    <!-- Progress & 24h Breakdown -->
+    <!-- Now Hero Banner (auto-shown when viewing today) -->
+    <section id="now-hero" class="now-hero" hidden></section>
+
+    <!-- Progress & Breakdown -->
     <section class="card">
       <div class="progress-top">
         <strong>ความคืบหน้าของตารางนี้</strong>
@@ -659,13 +870,14 @@
       <div class="progress-track">
         <div id="progress-bar" class="progress-fill"></div>
       </div>
+      <div id="celebrate-banner" class="celebrate" hidden>ครบทุกข้อของวันนี้แล้ว เก่งมาก! 🎉</div>
 
       <div class="breakdown">
         <div class="breakdown-head">
-          <span>สัดส่วนเวลา 24 ชั่วโมง</span>
-          <span id="active-now-label" class="active-now"></span>
+          <span id="breakdown-title">สัดส่วนเวลา</span>
+          <span id="active-now-label" class="nowrap" style="color:var(--primary);font-weight:600"></span>
         </div>
-        <div id="breakdown-bar" class="stacked-bar" aria-label="สัดส่วนเวลา 24 ชั่วโมง"></div>
+        <div id="breakdown-bar" class="stacked-bar" aria-label="สัดส่วนเวลา"></div>
         <div id="breakdown-legend" class="legend"></div>
       </div>
     </section>
@@ -713,12 +925,25 @@
     </section>
 
     <footer>
-      ข้อมูลการติ๊ก แท็บที่เลือก โหมดสี ระดับพลังงาน และโน้ตจะถูกบันทึกอัตโนมัติบนอุปกรณ์ของคุณ
+      <span class="nowrap">รีเซ็ตติ๊กให้อัตโนมัติเมื่อขึ้นวันใหม่</span>
+      <span aria-hidden="true">•</span>
+      <span class="nowrap">บันทึกข้อมูลลงเครื่องของคุณอัตโนมัติ</span>
     </footer>
   </div>
 
   <script>
-    const STORAGE_KEY = 'daily_schedule_web_v1';
+    const STORAGE_KEY = 'daily_schedule_web_v2';
+    const WORKOUT_SECONDS = 45 * 60;
+
+    const COLOR_MAP = {
+      sleep: 'var(--c-sleep)',
+      study: 'var(--c-study)',
+      chores: 'var(--c-study)',
+      partner: 'var(--c-partner)',
+      workout: 'var(--c-workout)',
+      relax: 'var(--c-relax)',
+      routine: 'var(--c-routine)'
+    };
 
     const WORKOUT_PLANS = {
       low: {
@@ -741,15 +966,7 @@
     const DAY_CONFIG = {
       weekday: {
         label: 'วันเรียน (จ–ศ)',
-        subtitle: 'เน้นสมดุล ไม่ฝืนร่างกาย ทำตามได้จริงทุกวัน (นอน 7.5 ชม. • เรียน • แฟน • ออกกำลังกาย 19:30 • พักผ่อน)',
-        breakdown: [
-          { label: 'นอน 7.5 ชม.', pct: 31.25, color: 'var(--c-sleep)' },
-          { label: 'เรียน 7.5 ชม.', pct: 31.25, color: 'var(--c-study)' },
-          { label: 'แฟน 1.5 ชม.', pct: 6.25, color: 'var(--c-partner)' },
-          { label: 'ออกกำลังกาย 45 น.', pct: 3.125, color: 'var(--c-workout)' },
-          { label: 'พักผ่อน 2 ชม.', pct: 8.333, color: 'var(--c-relax)' },
-          { label: 'กิจวัตร/มื้ออาหาร/เดินทาง', pct: 19.792, color: 'var(--c-routine)' }
-        ],
+        subtitle: 'เน้นสมดุล ไม่ฝืนร่างกาย • นอน 7.5 ชม. • เรียน • แฟน • ออกกำลังกาย 19:30 • พักผ่อน',
         filters: [
           { id: 'all', label: 'ทั้งหมด' },
           { id: 'morning', label: 'ช่วงเช้า' },
@@ -759,31 +976,24 @@
           { id: 'relax', label: 'พักผ่อน & นอน' }
         ],
         items: [
-          { id: 'wd_wake', start: '06:30', end: '07:20', duration: '50 นาที', category: 'morning', tag: 'ช่วงเช้า', title: 'ตื่นนอน อาบน้ำ เตรียมตัว และเดินทางไปวิลัย', desc: 'ตื่นช่วง 06:00–06:30 น. ดื่มน้ำ 1 แก้ว ล้างหน้า/อาบน้ำ แต่งตัว และออกเดินทางให้ถึงวิลัยไม่เกิน 07:20 น.', tip: 'ถ้าเตรียมกระเป๋าและชุดไว้ตั้งแต่ 22:30 น. ช่วงเช้าจะชิลขึ้นมาก' },
-          { id: 'wd_breakfast', start: '07:20', end: '08:00', duration: '40 นาที', category: 'morning', tag: 'มื้อเช้า', title: 'กินข้าวเช้า & เตรียมเข้าเรียน', desc: 'ซื้อข้าวเช้าง่ายๆ กินรองท้องก่อนเข้าคาบแรก จะช่วยให้มีแรงเรียนและไม่ล้าช่วงสาย', tip: 'เน้นอาหารที่มีโปรตีน เช่น ไข่ ขนมปัง นม หรือข้าวแกง' },
-          { id: 'wd_study_am', start: '08:00', end: '12:00', duration: '4 ชม.', category: 'study', tag: 'เรียน', title: 'เรียนช่วงเช้า (เคลียร์การบ้านในคาบ)', desc: 'ตั้งใจเรียนและทยอยทำงาน/การบ้านให้จบในคาบเท่าที่ทำได้ จะได้ไม่เหลืองานกลับมาทำที่บ้าน', tip: 'จิบน้ำเรื่อยๆ และยืดไหล่/พักสายตาตอนเปลี่ยนคาบ' },
-          { id: 'wd_lunch', start: '12:00', end: '13:00', duration: '1 ชม.', category: 'study', tag: 'มื้อเที่ยง', title: 'พักเที่ยง กินข้าวกลางวัน & พักสมอง', desc: 'กินข้าวมื้อหลัก พูดคุยกับเพื่อน หรือนั่งพักหลับตา 10–15 นาทีชาร์จพลังช่วงบ่าย', tip: 'หลีกเลี่ยงอาหารมันจัดหรือหวานจัดมากๆ จะได้ไม่ง่วงตอนบ่าย' },
-          { id: 'wd_study_pm', start: '13:00', end: '16:30', duration: '3.5 ชม.', category: 'study', tag: 'เรียน', title: 'เรียนช่วงบ่าย (ปิดงานให้เรียบร้อย)', desc: 'เคลียร์งานและการบ้านที่ค้างให้จบก่อนเลิกเรียน จะได้มีเวลาช่วงเย็นแบบไร้กังวล', tip: 'จดสิ่งสำคัญที่ต้องเตรียมสำหรับพรุ่งนี้ไว้ก่อนออกจากห้อง' },
-          { id: 'wd_partner', start: '16:30', end: '18:00', duration: '1.5 ชม.', category: 'evening', tag: 'เวลาแฟน', title: 'หลังเลิกเรียน ไปหาแฟน & เดินทางกลับบ้าน', desc: 'ช่วงเวลาเติมพลังใจหลังเรียนมาทั้งวัน พูดคุย พักผ่อนกับแฟน แล้วกลับถึงบ้านประมาณ 18:00 น.', tip: 'เป็นช่วงพักสมองที่ดีมาก ไม่ต้องรีบคิดเรื่องอื่น' },
-          { id: 'wd_home_routine', start: '18:00', end: '19:00', duration: '1 ชม.', category: 'evening', tag: 'กิจวัตร & เย็น', title: 'ถึงบ้าน อาบน้ำ เอาชุดส่งซัก และกินข้าวเย็น', desc: 'อาบน้ำให้สดชื่น เคลียร์ผ้าส่งซักให้เรียบร้อย แล้วกินข้าวเย็นแบบไม่ต้องรีบ', tip: 'กินอิ่มพอดีๆ (ประมาณ 80%) จะได้ไม่จุกตอนออกกำลังกายช่วง 19:30 น.' },
-          { id: 'wd_digest', start: '19:00', end: '19:30', duration: '30 นาที', category: 'evening', tag: 'พักย่อย', title: 'พักย่อยอาหาร & เตรียมเปลี่ยนชุดออกกำลังกาย', desc: 'นั่งพักชิลๆ ฟังเพลง หรือเช็กมือถือเบาๆ 30 นาที ให้ร่างกายพร้อมก่อนขยับตัว', tip: 'เปลี่ยนใส่ชุดออกกำลังกายไว้เลย จะช่วยลดแรงต้านในการเริ่มออกกำลังกาย' },
-          { id: 'wd_workout', start: '19:30', end: '20:15', duration: '45 นาที', category: 'workout', tag: 'ออกกำลังกาย', isWorkout: true },
-          { id: 'wd_rinse', start: '20:15', end: '20:30', duration: '15 นาที', category: 'workout', tag: 'ดูแลตัวเอง', title: 'ล้างตัว / อาบน้ำเร็วๆ หลังออกกำลังกาย', desc: 'เช็ดเหงื่อ ล้างตัวเปลี่ยนใส่ชุดนอนสบายๆ พร้อมเข้าสู่โหมดพักผ่อนเต็มตัว', tip: 'อาบน้ำอุ่นหรือน้ำอุณหภูมิปกติช่วยให้ร่างกายเริ่มผ่อนคลาย' },
-          { id: 'wd_relax', start: '20:30', end: '22:30', duration: '2 ชม.', category: 'relax', tag: 'พักผ่อนเต็มที่', title: 'เวลาผ่อนคลายที่บ้านตามใจชอบ', desc: 'ดูหนัง ฟังเพลง เล่นเกม ไถมือถือ หรืออ่านนิยาย เติมความสุขให้ตัวเองแบบไม่รู้สึกผิด', tip: 'ตั้งนาฬิกาเตือนเบาๆ ตอน 22:30 น. จะได้ไม่เผลอนอนดึกเกินเวลา' },
-          { id: 'wd_winddown', start: '22:30', end: '23:00', duration: '30 นาที', category: 'relax', tag: 'เตรียมนอน', title: 'เตรียมของพรุ่งนี้ & ปิดโหมดหน้าจอ (Wind-down)', desc: 'จัดกระเป๋า เตรียมชุดสำหรับพรุ่งนี้ แปรงฟัน หรี่ไฟในห้อง วางมือถือให้ห่างตัวเพื่อให้นอนหลับง่าย', tip: 'ลดแสงจอช่วง 30 นาทีสุดท้ายช่วยให้หลับลึกและตื่นมาไม่ล้า' },
-          { id: 'wd_sleep', start: '23:00', end: '06:30', duration: '7.5 ชม.', category: 'relax', tag: 'นอนหลับ', title: 'เข้านอนหลับพักผ่อนเต็มอิ่ม', desc: 'นอนเวลาเดิมทุกวันให้ร่างกายจำจังหวะนาฬิกาชีวิต ลดอาการเพลียและล้าสะสม', tip: 'เป้าหมาย: ตื่น 06:30 น. ด้วยความรู้สึกสดชื่นกว่าเดิม' }
+          { id: 'wd_wake', start: '06:30', end: '07:20', duration: '50 นาที', category: 'morning', colorKey: 'routine', tag: 'ช่วงเช้า', title: 'ตื่นนอน อาบน้ำ เตรียมตัว และเดินทางไปวิลัย', desc: 'ตื่นช่วง 06:00–06:30 น. ดื่มน้ำ 1 แก้ว ล้างหน้า/อาบน้ำ แต่งตัว และออกเดินทางให้ถึงวิลัยไม่เกิน 07:20 น.', tip: 'ถ้าเตรียมกระเป๋าและชุดไว้ตั้งแต่ 22:30 น. ช่วงเช้าจะชิลขึ้นมาก' },
+          { id: 'wd_breakfast', start: '07:20', end: '08:00', duration: '40 นาที', category: 'morning', colorKey: 'routine', tag: 'มื้อเช้า', title: 'กินข้าวเช้า & เตรียมเข้าเรียน', desc: 'ซื้อข้าวเช้าง่ายๆ กินรองท้องก่อนเข้าคาบแรก จะช่วยให้มีแรงเรียนและไม่ล้าช่วงสาย', tip: 'เน้นอาหารที่มีโปรตีน เช่น ไข่ ขนมปัง นม หรือข้าวแกง' },
+          { id: 'wd_study_am', start: '08:00', end: '12:00', duration: '4 ชม.', category: 'study', colorKey: 'study', tag: 'เรียน', title: 'เรียนช่วงเช้า (เคลียร์การบ้านในคาบ)', desc: 'ตั้งใจเรียนและทยอยทำงาน/การบ้านให้จบในคาบเท่าที่ทำได้ จะได้ไม่เหลืองานกลับมาทำที่บ้าน', tip: 'จิบน้ำเรื่อยๆ และยืดไหล่/พักสายตาตอนเปลี่ยนคาบ' },
+          { id: 'wd_lunch', start: '12:00', end: '13:00', duration: '1 ชม.', category: 'study', colorKey: 'routine', tag: 'มื้อเที่ยง', title: 'พักเที่ยง กินข้าวกลางวัน & พักสมอง', desc: 'กินข้าวมื้อหลัก พูดคุยกับเพื่อน หรือนั่งพักหลับตา 10–15 นาทีชาร์จพลังช่วงบ่าย', tip: 'หลีกเลี่ยงอาหารมันจัดหรือหวานจัดมากๆ จะได้ไม่ง่วงตอนบ่าย' },
+          { id: 'wd_study_pm', start: '13:00', end: '16:30', duration: '3.5 ชม.', category: 'study', colorKey: 'study', tag: 'เรียน', title: 'เรียนช่วงบ่าย (ปิดงานให้เรียบร้อย)', desc: 'เคลียร์งานและการบ้านที่ค้างให้จบก่อนเลิกเรียน จะได้มีเวลาช่วงเย็นแบบไร้กังวล', tip: 'จดสิ่งสำคัญที่ต้องเตรียมสำหรับพรุ่งนี้ไว้ก่อนออกจากห้อง' },
+          { id: 'wd_partner', start: '16:30', end: '18:00', duration: '1.5 ชม.', category: 'evening', colorKey: 'partner', tag: 'เวลาแฟน', title: 'หลังเลิกเรียน ไปหาแฟน & เดินทางกลับบ้าน', desc: 'ช่วงเวลาเติมพลังใจหลังเรียนมาทั้งวัน พูดคุย พักผ่อนกับแฟน แล้วกลับถึงบ้านประมาณ 18:00 น.', tip: 'เป็นช่วงพักสมองที่ดีมาก ไม่ต้องรีบคิดเรื่องอื่น' },
+          { id: 'wd_home_routine', start: '18:00', end: '19:00', duration: '1 ชม.', category: 'evening', colorKey: 'routine', tag: 'กิจวัตร & เย็น', title: 'ถึงบ้าน อาบน้ำ เอาชุดส่งซัก และกินข้าวเย็น', desc: 'อาบน้ำให้สดชื่น เคลียร์ผ้าส่งซักให้เรียบร้อย แล้วกินข้าวเย็นแบบไม่ต้องรีบ', tip: 'กินอิ่มพอดีๆ (ประมาณ 80%) จะได้ไม่จุกตอนออกกำลังกายช่วง 19:30 น.' },
+          { id: 'wd_digest', start: '19:00', end: '19:30', duration: '30 นาที', category: 'evening', colorKey: 'routine', tag: 'พักย่อย', title: 'พักย่อยอาหาร & เตรียมเปลี่ยนชุดออกกำลังกาย', desc: 'นั่งพักชิลๆ ฟังเพลง หรือเช็กมือถือเบาๆ 30 นาที ให้ร่างกายพร้อมก่อนขยับตัว', tip: 'เปลี่ยนใส่ชุดออกกำลังกายไว้เลย จะช่วยลดแรงต้านในการเริ่มออกกำลังกาย' },
+          { id: 'wd_workout', start: '19:30', end: '20:15', duration: '45 นาที', category: 'workout', colorKey: 'workout', tag: 'ออกกำลังกาย', isWorkout: true },
+          { id: 'wd_rinse', start: '20:15', end: '20:30', duration: '15 นาที', category: 'workout', colorKey: 'routine', tag: 'ดูแลตัวเอง', title: 'ล้างตัว / อาบน้ำเร็วๆ หลังออกกำลังกาย', desc: 'เช็ดเหงื่อ ล้างตัวเปลี่ยนใส่ชุดนอนสบายๆ พร้อมเข้าสู่โหมดพักผ่อนเต็มตัว', tip: 'อาบน้ำอุ่นหรือน้ำอุณหภูมิปกติช่วยให้ร่างกายเริ่มผ่อนคลาย' },
+          { id: 'wd_relax', start: '20:30', end: '22:30', duration: '2 ชม.', category: 'relax', colorKey: 'relax', tag: 'พักผ่อนเต็มที่', title: 'เวลาผ่อนคลายที่บ้านตามใจชอบ', desc: 'ดูหนัง ฟังเพลง เล่นเกม ไถมือถือ หรืออ่านนิยาย เติมความสุขให้ตัวเองแบบไม่รู้สึกผิด', tip: 'ตั้งนาฬิกาเตือนเบาๆ ตอน 22:30 น. จะได้ไม่เผลอนอนดึกเกินเวลา' },
+          { id: 'wd_winddown', start: '22:30', end: '23:00', duration: '30 นาที', category: 'relax', colorKey: 'routine', tag: 'เตรียมนอน', title: 'เตรียมของพรุ่งนี้ & ปิดโหมดหน้าจอ (Wind-down)', desc: 'จัดกระเป๋า เตรียมชุดสำหรับพรุ่งนี้ แปรงฟัน หรี่ไฟในห้อง วางมือถือให้ห่างตัวเพื่อให้นอนหลับง่าย', tip: 'ลดแสงจอช่วง 30 นาทีสุดท้ายช่วยให้หลับลึกและตื่นมาไม่ล้า' },
+          { id: 'wd_sleep', start: '23:00', end: '06:30', duration: '7.5 ชม.', category: 'relax', colorKey: 'sleep', tag: 'นอนหลับ', title: 'เข้านอนหลับพักผ่อนเต็มอิ่ม', desc: 'นอนเวลาเดิมทุกวันให้ร่างกายจำจังหวะนาฬิกาชีวิต ลดอาการเพลียและล้าสะสม', tip: 'เป้าหมาย: ตื่น 06:30 น. ด้วยความรู้สึกสดชื่นกว่าเดิม' }
         ]
       },
       saturday: {
         label: 'วันเสาร์',
-        subtitle: 'วันพักผ่อนเต็มที่ & เคลียร์ห้องเบาๆ 1 ชม. (นอนเต็มอิ่ม 8.5 ชม. • คงเวลาออกกำลังกาย 19:30 น.)',
-        breakdown: [
-          { label: 'นอน 8.5 ชม.', pct: 35.42, color: 'var(--c-sleep)' },
-          { label: 'พักผ่อน/อิสระ 8.5 ชม.', pct: 35.42, color: 'var(--c-relax)' },
-          { label: 'งานบ้านเบาๆ 1 ชม.', pct: 4.17, color: 'var(--c-study)' },
-          { label: 'ออกกำลังกาย 45 น.', pct: 3.125, color: 'var(--c-workout)' },
-          { label: 'กิจวัตร/มื้ออาหาร', pct: 21.865, color: 'var(--c-routine)' }
-        ],
+        subtitle: 'พักผ่อนเต็มที่ • เคลียร์ห้องเบาๆ 1 ชม. • นอน 8.5 ชม. • ออกกำลังกาย 19:30',
         filters: [
           { id: 'all', label: 'ทั้งหมด' },
           { id: 'morning', label: 'ช่วงเช้า & งานบ้าน' },
@@ -793,31 +1003,23 @@
           { id: 'relax', label: 'กลางคืน & นอน' }
         ],
         items: [
-          { id: 'sat_wake', start: '08:00', end: '09:00', duration: '1 ชม.', category: 'morning', tag: 'ช่วงเช้า', title: 'ตื่นสายได้นิดหน่อย อาบน้ำ & กินข้าวเช้าชิลๆ', desc: 'ตื่นช่วง 07:30–08:30 น. ไม่ต้องรีบ กินข้าวเช้าสบายๆ ให้ร่างกายได้พักจากความเหนื่อยทั้งสัปดาห์', tip: 'อย่าตื่นเกิน 09:00 น. จะได้ไม่รวนเวลานอนคืนนี้' },
-          { id: 'sat_chores', start: '09:00', end: '10:00', duration: '1 ชม.', category: 'morning', tag: 'งานบ้านเบาๆ', title: 'เคลียร์งานบ้าน เก็บห้อง / ซักผ้า (1 ชม. พอ)', desc: 'จัดโต๊ะ ปัดกวาด เก็บผ้าที่ค้างไว้ให้ห้องโล่งน่าอยู่ ทำแค่ 1 ชม. จบแล้วพักได้เลย', tip: 'เปิดเพลงฟังไปด้วยจะทำให้ทำเสร็จไวและไม่น่าเบื่อ' },
-          { id: 'sat_chill_am', start: '10:00', end: '12:00', duration: '2 ชม.', category: 'free', tag: 'พักผ่อน', title: 'เวลาส่วนตัวช่วงสายตามใจชอบ', desc: 'ดูหนัง เล่นเกม อ่านนิยาย หรือจะงีบพักสายตาสั้นๆ ก็ได้เต็มที่', tip: 'เป็นช่วงเติมพลังที่ไม่มีอะไรต้องรีบ' },
-          { id: 'sat_lunch', start: '12:00', end: '13:00', duration: '1 ชม.', category: 'free', tag: 'มื้อเที่ยง', title: 'กินข้าวเที่ยง & พักผ่อน', desc: 'หาของอร่อยกินให้รางวัลตัวเองสำหรับความตั้งใจเรียนทั้งสัปดาห์', tip: 'ดื่มน้ำให้เพียงพอระหว่างวันหยุดด้วยนะ' },
-          { id: 'sat_chill_pm', start: '13:00', end: '17:30', duration: '4.5 ชม.', category: 'free', tag: 'อิสระยาวๆ', title: 'เวลาพักผ่อนเต็มที่ / ทำกิจกรรมที่ชอบ', desc: 'อยู่บ้านชิลๆ เล่นเกม ดูซีรีส์ ทำงานอดิเรก หรือออกไปเดินเล่นข้างนอกตามใจ', tip: 'ถ้าอยากงีบกลางวัน แนะนำไม่เกิน 30–45 นาทีก่อนบ่าย 3 จะได้ไม่นอนไม่หลับตอนกลางคืน' },
-          { id: 'sat_evening', start: '17:30', end: '18:30', duration: '1 ชม.', category: 'evening', tag: 'กิจวัตร & เย็น', title: 'อาบน้ำ & กินข้าวเย็น', desc: 'เคลียร์มื้อเย็นให้เรียบร้อยก่อนถึงเวลาพักย่อย', tip: 'กินอิ่มพอดีๆ จะได้ขยับตัวตอน 19:30 น. ได้สบาย' },
-          { id: 'sat_digest', start: '18:30', end: '19:30', duration: '1 ชม.', category: 'evening', tag: 'พักย่อย', title: 'พักย่อยอาหาร & เตรียมเปลี่ยนชุดออกกำลังกาย', desc: 'พักผ่อนเบาๆ นั่งเล่นมือถือ ดูคลิป หรือเตรียมชุดออกกำลังกายรอไว้', tip: 'ยังคงเวลาเดิมกับวันธรรมดาเพื่อให้ร่างกายจำจังหวะได้' },
-          { id: 'sat_workout', start: '19:30', end: '20:15', duration: '45 นาที', category: 'workout', tag: 'ออกกำลังกาย', isWorkout: true },
-          { id: 'sat_rinse', start: '20:15', end: '20:30', duration: '15 นาที', category: 'workout', tag: 'ดูแลตัวเอง', title: 'ล้างตัว / อาบน้ำเร็วๆ หลังออกกำลังกาย', desc: 'ล้างเหงื่อ เปลี่ยนใส่ชุดนอนสบายๆ พร้อมพักผ่อนช่วงค่ำ', tip: 'ยืดเหยียดเบาๆ เพิ่มได้ถ้าพรุ่งนี้ต้องออกไปเดินเที่ยวกับแฟน' },
-          { id: 'sat_relax', start: '20:30', end: '22:30', duration: '2 ชม.', category: 'relax', tag: 'พักผ่อนเต็มที่', title: 'เวลาผ่อนคลายช่วงค่ำ', desc: 'ดูหนัง ฟังเพลง เล่นเกม คุยกับแฟนก่อนนอนแบบสบายใจ', tip: 'ระวังอย่าเล่นเกมติดพันจนเลย 23:00 น.' },
-          { id: 'sat_winddown', start: '22:30', end: '23:00', duration: '30 นาที', category: 'relax', tag: 'เตรียมนอน', title: 'เตรียมชุดพรุ่งนี้ & ปิดไฟเตรียมนอน (Wind-down)', desc: 'เตรียมชุดที่จะใส่ไปหาแฟนวันอาทิตย์ แปรงฟัน หรี่ไฟ และพักสายตาจากหน้าจอ', tip: 'พรุ่งนี้เช้าจะได้ตื่นมาแต่งตัวพร้อมเจอแฟนแบบชิลๆ' },
-          { id: 'sat_sleep', start: '23:00', end: '07:30', duration: '8.5 ชม.', category: 'relax', tag: 'นอนหลับ', title: 'นอนหลับพักผ่อนเต็มอิ่ม', desc: 'นอนชาร์จแบตยาวๆ 8.5 ชม. ตื่น 07:30 น. พร้อมออกไปเจอแฟนวันอาทิตย์', tip: 'การนอนเวลาเดิมช่วยลดอาการล้าสะสมได้ดีที่สุด' }
+          { id: 'sat_wake', start: '08:00', end: '09:00', duration: '1 ชม.', category: 'morning', colorKey: 'routine', tag: 'ช่วงเช้า', title: 'ตื่นสายได้นิดหน่อย อาบน้ำ & กินข้าวเช้าชิลๆ', desc: 'ตื่นช่วง 07:30–08:30 น. ไม่ต้องรีบ กินข้าวเช้าสบายๆ ให้ร่างกายได้พักจากความเหนื่อยทั้งสัปดาห์', tip: 'อย่าตื่นเกิน 09:00 น. จะได้ไม่รวนเวลานอนคืนนี้' },
+          { id: 'sat_chores', start: '09:00', end: '10:00', duration: '1 ชม.', category: 'morning', colorKey: 'chores', tag: 'งานบ้านเบาๆ', title: 'เคลียร์งานบ้าน เก็บห้อง / ซักผ้า (1 ชม. พอ)', desc: 'จัดโต๊ะ ปัดกวาด เก็บผ้าที่ค้างไว้ให้ห้องโล่งน่าอยู่ ทำแค่ 1 ชม. จบแล้วพักได้เลย', tip: 'เปิดเพลงฟังไปด้วยจะทำให้ทำเสร็จไวและไม่น่าเบื่อ' },
+          { id: 'sat_chill_am', start: '10:00', end: '12:00', duration: '2 ชม.', category: 'free', colorKey: 'relax', tag: 'พักผ่อน', title: 'เวลาส่วนตัวช่วงสายตามใจชอบ', desc: 'ดูหนัง เล่นเกม อ่านนิยาย หรือจะงีบพักสายตาสั้นๆ ก็ได้เต็มที่', tip: 'เป็นช่วงเติมพลังที่ไม่มีอะไรต้องรีบ' },
+          { id: 'sat_lunch', start: '12:00', end: '13:00', duration: '1 ชม.', category: 'free', colorKey: 'routine', tag: 'มื้อเที่ยง', title: 'กินข้าวเที่ยง & พักผ่อน', desc: 'หาของอร่อยกินให้รางวัลตัวเองสำหรับความตั้งใจเรียนทั้งสัปดาห์', tip: 'ดื่มน้ำให้เพียงพอระหว่างวันหยุดด้วยนะ' },
+          { id: 'sat_chill_pm', start: '13:00', end: '17:30', duration: '4.5 ชม.', category: 'free', colorKey: 'relax', tag: 'อิสระยาวๆ', title: 'เวลาพักผ่อนเต็มที่ / ทำกิจกรรมที่ชอบ', desc: 'อยู่บ้านชิลๆ เล่นเกม ดูซีรีส์ ทำงานอดิเรก หรือออกไปเดินเล่นข้างนอกตามใจ', tip: 'ถ้าอยากงีบกลางวัน แนะนำไม่เกิน 30–45 นาทีก่อนบ่าย 3 จะได้ไม่นอนไม่หลับตอนกลางคืน' },
+          { id: 'sat_evening', start: '17:30', end: '18:30', duration: '1 ชม.', category: 'evening', colorKey: 'routine', tag: 'กิจวัตร & เย็น', title: 'อาบน้ำ & กินข้าวเย็น', desc: 'เคลียร์มื้อเย็นให้เรียบร้อยก่อนถึงเวลาพักย่อย', tip: 'กินอิ่มพอดีๆ จะได้ขยับตัวตอน 19:30 น. ได้สบาย' },
+          { id: 'sat_digest', start: '18:30', end: '19:30', duration: '1 ชม.', category: 'evening', colorKey: 'routine', tag: 'พักย่อย', title: 'พักย่อยอาหาร & เตรียมเปลี่ยนชุดออกกำลังกาย', desc: 'พักผ่อนเบาๆ นั่งเล่นมือถือ ดูคลิป หรือเตรียมชุดออกกำลังกายรอไว้', tip: 'ยังคงเวลาเดิมกับวันธรรมดาเพื่อให้ร่างกายจำจังหวะได้' },
+          { id: 'sat_workout', start: '19:30', end: '20:15', duration: '45 นาที', category: 'workout', colorKey: 'workout', tag: 'ออกกำลังกาย', isWorkout: true },
+          { id: 'sat_rinse', start: '20:15', end: '20:30', duration: '15 นาที', category: 'workout', colorKey: 'routine', tag: 'ดูแลตัวเอง', title: 'ล้างตัว / อาบน้ำเร็วๆ หลังออกกำลังกาย', desc: 'ล้างเหงื่อ เปลี่ยนใส่ชุดนอนสบายๆ พร้อมพักผ่อนช่วงค่ำ', tip: 'ยืดเหยียดเบาๆ เพิ่มได้ถ้าพรุ่งนี้ต้องออกไปเดินเที่ยวกับแฟน' },
+          { id: 'sat_relax', start: '20:30', end: '22:30', duration: '2 ชม.', category: 'relax', colorKey: 'relax', tag: 'พักผ่อนเต็มที่', title: 'เวลาผ่อนคลายช่วงค่ำ', desc: 'ดูหนัง ฟังเพลง เล่นเกม คุยกับแฟนก่อนนอนแบบสบายใจ', tip: 'ระวังอย่าเล่นเกมติดพันจนเลย 23:00 น.' },
+          { id: 'sat_winddown', start: '22:30', end: '23:00', duration: '30 นาที', category: 'relax', colorKey: 'routine', tag: 'เตรียมนอน', title: 'เตรียมชุดพรุ่งนี้ & ปิดไฟเตรียมนอน (Wind-down)', desc: 'เตรียมชุดที่จะใส่ไปหาแฟนวันอาทิตย์ แปรงฟัน หรี่ไฟ และพักสายตาจากหน้าจอ', tip: 'พรุ่งนี้เช้าจะได้ตื่นมาแต่งตัวพร้อมเจอแฟนแบบชิลๆ' },
+          { id: 'sat_sleep', start: '23:00', end: '07:30', duration: '8.5 ชม.', category: 'relax', colorKey: 'sleep', tag: 'นอนหลับ', title: 'นอนหลับพักผ่อนเต็มอิ่ม', desc: 'นอนชาร์จแบตยาวๆ 8.5 ชม. ตื่น 07:30 น. พร้อมออกไปเจอแฟนวันอาทิตย์', tip: 'การนอนเวลาเดิมช่วยลดอาการล้าสะสมได้ดีที่สุด' }
         ]
       },
       sunday: {
         label: 'วันอาทิตย์',
-        subtitle: 'วันใช้เวลากับแฟน (08:30–15:40 น.) • เคลียร์ห้องเบาๆ 1 ชม. • เตรียมพร้อมรับวันจันทร์',
-        breakdown: [
-          { label: 'นอน 7.5 ชม.', pct: 31.25, color: 'var(--c-sleep)' },
-          { label: 'อยู่กับแฟน 7 ชม. 10 น.', pct: 29.86, color: 'var(--c-partner)' },
-          { label: 'งานบ้านเบาๆ 1 ชม.', pct: 4.17, color: 'var(--c-study)' },
-          { label: 'ออกกำลังกาย 45 น.', pct: 3.125, color: 'var(--c-workout)' },
-          { label: 'พักผ่อน 2 ชม.', pct: 8.333, color: 'var(--c-relax)' },
-          { label: 'กิจวัตร/เดินทาง/มื้อเย็น', pct: 23.262, color: 'var(--c-routine)' }
-        ],
+        subtitle: 'ใช้เวลากับแฟน 08:30–15:40 • เคลียร์ห้องเบาๆ 1 ชม. • เตรียมรับวันจันทร์',
         filters: [
           { id: 'all', label: 'ทั้งหมด' },
           { id: 'morning', label: 'ช่วงเช้า' },
@@ -827,20 +1029,35 @@
           { id: 'relax', label: 'เตรียมวันจันทร์ & นอน' }
         ],
         items: [
-          { id: 'sun_wake', start: '07:30', end: '08:30', duration: '1 ชม.', category: 'morning', tag: 'ช่วงเช้า', title: 'ตื่นนอน อาบน้ำ แต่งตัว & เตรียมไปหาแฟน', desc: 'ดื่มน้ำ 1 แก้ว อาบน้ำแต่งตัวสบายๆ กินข้าวเช้าง่ายๆ หรือเตรียมไปกินพร้อมแฟน', tip: 'เตรียมของให้พร้อมตั้งแต่เมื่อคืน ช่วงเช้าจะไม่รีบเลย' },
-          { id: 'sun_partner', start: '08:30', end: '15:40', duration: '7 ชม. 10 นาที', category: 'partner', tag: 'เวลาแฟน', title: 'ใช้เวลากับแฟนเต็มที่ (กินข้าว เที่ยว พักผ่อน)', desc: 'เริ่มเจอช่วง 8–9 โมงยาวไปจนถึง 15:40 น. เติมความสุขและพักสมองก่อนเริ่มสัปดาห์ใหม่', tip: 'พกขวดน้ำไปด้วย จะได้ไม่ล้าหรือปวดหัวตอนออกไปข้างนอกทั้งวัน' },
-          { id: 'sun_commute', start: '15:40', end: '16:30', duration: '50 นาที', category: 'evening', tag: 'เดินทางกลับ', title: 'เดินทางกลับบ้าน & พักหายเหนื่อย', desc: 'กลับถึงบ้าน วางกระเป๋า ดื่มน้ำเย็นๆ นั่งพักปรับโหมดเข้าสู่ช่วงเย็น', tip: 'หายใจลึกๆ พักสัก 10–15 นาทีก่อนเริ่มทำอย่างอื่น' },
-          { id: 'sun_chores', start: '16:30', end: '17:30', duration: '1 ชม.', category: 'evening', tag: 'งานบ้านเบาๆ', title: 'เคลียร์งานบ้าน / ซักผ้า / จัดโต๊ะ (1 ชม. พอ)', desc: 'เก็บของใช้ จัดโต๊ะ เอาผ้าส่งซักหรือพับผ้าให้เรียบร้อย ต้อนรับวันจันทร์แบบห้องโล่งๆ', tip: 'ทำแค่เท่าที่จำเป็นภายใน 1 ชม. ไม่ต้องหักโหม' },
-          { id: 'sun_evening', start: '17:30', end: '18:30', duration: '1 ชม.', category: 'evening', tag: 'กิจวัตร & เย็น', title: 'อาบน้ำ & กินข้าวเย็น', desc: 'อาบน้ำล้างความเหนื่อยจากการออกไปข้างนอกทั้งวัน แล้วกินข้าวเย็นสบายๆ', tip: 'มื้อเย็นเบาๆ ช่วยให้ร่างกายสบายท้องก่อนออกกำลังกาย' },
-          { id: 'sun_digest', start: '18:30', end: '19:30', duration: '1 ชม.', category: 'evening', tag: 'พักย่อย', title: 'พักย่อยอาหาร & เตรียมเปลี่ยนชุดออกกำลังกาย', desc: 'นั่งพักชิลๆ ฟังเพลง หรือเช็กข้อความ/ตารางเรียนวันจันทร์คร่าวๆ', tip: 'เช็กไว้แค่ว่าพรุ่งนี้มีวิชาอะไร จะได้ไม่ต้องเครียดก่อนนอน' },
-          { id: 'sun_workout', start: '19:30', end: '20:15', duration: '45 นาที', category: 'workout', tag: 'ออกกำลังกาย', isWorkout: true },
-          { id: 'sun_rinse', start: '20:15', end: '20:30', duration: '15 นาที', category: 'workout', tag: 'ดูแลตัวเอง', title: 'ล้างตัว / อาบน้ำเร็วๆ หลังออกกำลังกาย', desc: 'เช็ดเหงื่อ ล้างตัวเปลี่ยนชุดนอน พร้อมเข้าสู่ช่วงพักผ่อนคืนวันอาทิตย์', tip: 'วันอาทิตย์ถ้าเหนื่อยจากการเที่ยว เลือกระดับ "ล้ามาก / พักฟื้น" ได้เลย' },
-          { id: 'sun_relax', start: '20:30', end: '22:30', duration: '2 ชม.', category: 'relax', tag: 'พักผ่อนเต็มที่', title: 'เวลาผ่อนคลายที่บ้านก่อนเริ่มสัปดาห์ใหม่', desc: 'ดูหนัง ฟังเพลง เล่นเกม หรืออ่านนิยาย เก็บเกี่ยวความสบายใจให้เต็มที่', tip: 'พยายามผ่อนคลาย อย่าเพิ่งกังวลเรื่องวันจันทร์' },
-          { id: 'sun_winddown', start: '22:30', end: '23:00', duration: '30 นาที', category: 'relax', tag: 'เตรียมวันจันทร์', title: 'เตรียมชุด/กระเป๋าวันจันทร์ & Wind-down', desc: 'จัดกระเป๋าเรียน เตรียมชุดวันจันทร์ไว้ให้เรียบร้อย แปรงฟัน หรี่ไฟ และวางมือถือ', tip: 'คืนวันอาทิตย์เตรียมครบ = เช้าวันจันทร์สบายใจขึ้น 2 เท่า' },
-          { id: 'sun_sleep', start: '23:00', end: '06:30', duration: '7.5 ชม.', category: 'relax', tag: 'นอนหลับ', title: 'เข้านอนหลับพักผ่อนเต็มอิ่ม', desc: 'หลับ 23:00 น. เพื่อให้ตื่น 06:30 น. วันจันทร์แบบไม่เพลียและไม่ช็อกเวลา', tip: 'เริ่มต้นสัปดาห์ใหม่ด้วยพลังเต็มร้อย!' }
+          { id: 'sun_wake', start: '07:30', end: '08:30', duration: '1 ชม.', category: 'morning', colorKey: 'routine', tag: 'ช่วงเช้า', title: 'ตื่นนอน อาบน้ำ แต่งตัว & เตรียมไปหาแฟน', desc: 'ดื่มน้ำ 1 แก้ว อาบน้ำแต่งตัวสบายๆ กินข้าวเช้าง่ายๆ หรือเตรียมไปกินพร้อมแฟน', tip: 'เตรียมของให้พร้อมตั้งแต่เมื่อคืน ช่วงเช้าจะไม่รีบเลย' },
+          { id: 'sun_partner', start: '08:30', end: '15:40', duration: '7 ชม. 10 นาที', category: 'partner', colorKey: 'partner', tag: 'เวลาแฟน', title: 'ใช้เวลากับแฟนเต็มที่ (กินข้าว เที่ยว พักผ่อน)', desc: 'เริ่มเจอช่วง 8–9 โมงยาวไปจนถึง 15:40 น. เติมความสุขและพักสมองก่อนเริ่มสัปดาห์ใหม่', tip: 'พกขวดน้ำไปด้วย จะได้ไม่ล้าหรือปวดหัวตอนออกไปข้างนอกทั้งวัน' },
+          { id: 'sun_commute', start: '15:40', end: '16:30', duration: '50 นาที', category: 'evening', colorKey: 'routine', tag: 'เดินทางกลับ', title: 'เดินทางกลับบ้าน & พักหายเหนื่อย', desc: 'กลับถึงบ้าน วางกระเป๋า ดื่มน้ำเย็นๆ นั่งพักปรับโหมดเข้าสู่ช่วงเย็น', tip: 'หายใจลึกๆ พักสัก 10–15 นาทีก่อนเริ่มทำอย่างอื่น' },
+          { id: 'sun_chores', start: '16:30', end: '17:30', duration: '1 ชม.', category: 'evening', colorKey: 'chores', tag: 'งานบ้านเบาๆ', title: 'เคลียร์งานบ้าน / ซักผ้า / จัดโต๊ะ (1 ชม. พอ)', desc: 'เก็บของใช้ จัดโต๊ะ เอาผ้าส่งซักหรือพับผ้าให้เรียบร้อย ต้อนรับวันจันทร์แบบห้องโล่งๆ', tip: 'ทำแค่เท่าที่จำเป็นภายใน 1 ชม. ไม่ต้องหักโหม' },
+          { id: 'sun_evening', start: '17:30', end: '18:30', duration: '1 ชม.', category: 'evening', colorKey: 'routine', tag: 'กิจวัตร & เย็น', title: 'อาบน้ำ & กินข้าวเย็น', desc: 'อาบน้ำล้างความเหนื่อยจากการออกไปข้างนอกทั้งวัน แล้วกินข้าวเย็นสบายๆ', tip: 'มื้อเย็นเบาๆ ช่วยให้ร่างกายสบายท้องก่อนออกกำลังกาย' },
+          { id: 'sun_digest', start: '18:30', end: '19:30', duration: '1 ชม.', category: 'evening', colorKey: 'routine', tag: 'พักย่อย', title: 'พักย่อยอาหาร & เตรียมเปลี่ยนชุดออกกำลังกาย', desc: 'นั่งพักชิลๆ ฟังเพลง หรือเช็กข้อความ/ตารางเรียนวันจันทร์คร่าวๆ', tip: 'เช็กไว้แค่ว่าพรุ่งนี้มีวิชาอะไร จะได้ไม่ต้องเครียดก่อนนอน' },
+          { id: 'sun_workout', start: '19:30', end: '20:15', duration: '45 นาที', category: 'workout', colorKey: 'workout', tag: 'ออกกำลังกาย', isWorkout: true },
+          { id: 'sun_rinse', start: '20:15', end: '20:30', duration: '15 นาที', category: 'workout', colorKey: 'routine', tag: 'ดูแลตัวเอง', title: 'ล้างตัว / อาบน้ำเร็วๆ หลังออกกำลังกาย', desc: 'เช็ดเหงื่อ ล้างตัวเปลี่ยนชุดนอน พร้อมเข้าสู่ช่วงพักผ่อนคืนวันอาทิตย์', tip: 'วันอาทิตย์ถ้าเหนื่อยจากการเที่ยว เลือกระดับ "ล้ามาก / พักฟื้น" ได้เลย' },
+          { id: 'sun_relax', start: '20:30', end: '22:30', duration: '2 ชม.', category: 'relax', colorKey: 'relax', tag: 'พักผ่อนเต็มที่', title: 'เวลาผ่อนคลายที่บ้านก่อนเริ่มสัปดาห์ใหม่', desc: 'ดูหนัง ฟังเพลง เล่นเกม หรืออ่านนิยาย เก็บเกี่ยวความสบายใจให้เต็มที่', tip: 'พยายามผ่อนคลาย อย่าเพิ่งกังวลเรื่องวันจันทร์' },
+          { id: 'sun_winddown', start: '22:30', end: '23:00', duration: '30 นาที', category: 'relax', colorKey: 'routine', tag: 'เตรียมวันจันทร์', title: 'เตรียมชุด/กระเป๋าวันจันทร์ & Wind-down', desc: 'จัดกระเป๋าเรียน เตรียมชุดวันจันทร์ไว้ให้เรียบร้อย แปรงฟัน หรี่ไฟ และวางมือถือ', tip: 'คืนวันอาทิตย์เตรียมครบ = เช้าวันจันทร์สบายใจขึ้น 2 เท่า' },
+          { id: 'sun_sleep', start: '23:00', end: '06:30', duration: '7.5 ชม.', category: 'relax', colorKey: 'sleep', tag: 'นอนหลับ', title: 'เข้านอนหลับพักผ่อนเต็มอิ่ม', desc: 'หลับ 23:00 น. เพื่อให้ตื่น 06:30 น. วันจันทร์แบบไม่เพลียและไม่ช็อกเวลา', tip: 'เริ่มต้นสัปดาห์ใหม่ด้วยพลังเต็มร้อย!' }
         ]
       }
     };
+
+    const LEGEND_LABELS = {
+      sleep: 'นอน',
+      study: 'เรียน',
+      chores: 'งานบ้าน',
+      partner: 'แฟน',
+      workout: 'ออกกำลังกาย',
+      relax: 'พักผ่อน',
+      routine: 'กิจวัตร/มื้ออาหาร/เดินทาง'
+    };
+
+    function getTodayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
 
     function detectTodayMode() {
       const d = new Date().getDay();
@@ -850,37 +1067,138 @@
     }
 
     function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          return {
-            activeDay: parsed.activeDay || detectTodayMode(),
-            checked: parsed.checked || {},
-            energy: parsed.energy || 'medium',
-            filter: parsed.filter || 'all',
-            notes: parsed.notes || {},
-            theme: parsed.theme || 'auto'
-          };
-        }
-      } catch (e) {}
-      return {
+      const todayKey = getTodayKey();
+      const fallback = {
+        lastDate: todayKey,
         activeDay: detectTodayMode(),
         checked: {},
         energy: 'medium',
         filter: 'all',
         notes: {},
-        theme: 'auto'
+        theme: 'auto',
+        expanded: {}
       };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('daily_schedule_web_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const isNewDay = parsed.lastDate && parsed.lastDate !== todayKey;
+          return {
+            lastDate: todayKey,
+            activeDay: isNewDay ? detectTodayMode() : (parsed.activeDay || detectTodayMode()),
+            checked: isNewDay ? {} : (parsed.checked || {}),
+            energy: parsed.energy || 'medium',
+            filter: parsed.filter || 'all',
+            notes: parsed.notes || {},
+            theme: parsed.theme || 'auto',
+            expanded: parsed.expanded || {}
+          };
+        }
+      } catch (e) {}
+      return fallback;
     }
 
     function saveState() {
       try {
+        state.lastDate = getTodayKey();
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {}
     }
 
     let state = loadState();
+
+    // Workout Timer state (in-memory, smooth countdown)
+    let timer = {
+      remaining: WORKOUT_SECONDS,
+      running: false,
+      done: false,
+      intervalId: null
+    };
+
+    function formatTimer(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function playDoneChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        [523.25, 659.25, 783.99].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.frequency.value = freq;
+          osc.type = 'sine';
+          gain.gain.setValueAtTime(0.08, ctx.currentTime + i * 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.16 + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.16);
+          osc.stop(ctx.currentTime + i * 0.16 + 0.38);
+        });
+      } catch (e) {}
+    }
+
+    function updateTimerDOM() {
+      const disp = document.getElementById('timer-display');
+      const status = document.getElementById('timer-status');
+      const startBtn = document.getElementById('timer-start-btn');
+      if (!disp) return;
+      disp.textContent = formatTimer(timer.remaining);
+      if (timer.done) {
+        status.textContent = 'ครบ 45 นาทีแล้ว! 🎉';
+        status.className = 'timer-status done';
+        startBtn.textContent = 'เริ่มใหม่';
+      } else if (timer.running) {
+        status.textContent = 'กำลังจับเวลา...';
+        status.className = 'timer-status';
+        startBtn.textContent = 'พักชั่วคราว';
+      } else if (timer.remaining < WORKOUT_SECONDS) {
+        status.textContent = 'หยุดชั่วคราว';
+        status.className = 'timer-status';
+        startBtn.textContent = 'ทำต่อ';
+      } else {
+        status.textContent = 'พร้อมเริ่ม';
+        status.className = 'timer-status';
+        startBtn.textContent = 'เริ่มจับเวลา';
+      }
+    }
+
+    function toggleTimer() {
+      if (timer.done) {
+        resetTimer();
+      }
+      if (timer.running) {
+        clearInterval(timer.intervalId);
+        timer.running = false;
+        timer.intervalId = null;
+      } else {
+        timer.running = true;
+        timer.intervalId = setInterval(() => {
+          if (timer.remaining > 0) {
+            timer.remaining--;
+            if (timer.remaining === 0) {
+              clearInterval(timer.intervalId);
+              timer.running = false;
+              timer.done = true;
+              timer.intervalId = null;
+              playDoneChime();
+            }
+            updateTimerDOM();
+          }
+        }, 1000);
+      }
+      updateTimerDOM();
+    }
+
+    function resetTimer() {
+      clearInterval(timer.intervalId);
+      timer.intervalId = null;
+      timer.running = false;
+      timer.done = false;
+      timer.remaining = WORKOUT_SECONDS;
+      updateTimerDOM();
+    }
 
     function applyTheme() {
       const root = document.documentElement;
@@ -909,16 +1227,101 @@
       return h * 60 + m;
     }
 
+    function itemMinutes(item) {
+      const s = timeToMinutes(item.start);
+      const e = timeToMinutes(item.end);
+      return e > s ? e - s : (1440 - s) + e;
+    }
+
     function isNowInRange(start, end) {
       const now = new Date();
       const cur = now.getHours() * 60 + now.getMinutes();
       const s = timeToMinutes(start);
       const e = timeToMinutes(end);
-      if (e > s) return cur >= s && cur < e;
-      return cur >= s || cur < e;
+      return e > s ? (cur >= s && cur < e) : (cur >= s || cur < e);
+    }
+
+    function remainingMinutes(end) {
+      const now = new Date();
+      const cur = now.getHours() * 60 + now.getMinutes();
+      const e = timeToMinutes(end);
+      return e > cur ? e - cur : (1440 - cur) + e;
+    }
+
+    function formatMinsThai(mins) {
+      if (mins < 60) return `${mins} นาที`;
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      return m === 0 ? `${h} ชม.` : `${h} ชม. ${m} น.`;
+    }
+
+    function computeBreakdown(items) {
+      const totals = {};
+      let grandTotal = 0;
+      items.forEach(item => {
+        const mins = itemMinutes(item);
+        const key = item.colorKey || 'routine';
+        totals[key] = (totals[key] || 0) + mins;
+        grandTotal += mins;
+      });
+      const order = ['sleep', 'study', 'chores', 'partner', 'workout', 'relax', 'routine'];
+      return {
+        grandTotal,
+        segments: order
+          .filter(k => totals[k] > 0)
+          .map(k => ({
+            key: k,
+            label: `${LEGEND_LABELS[k]} ${formatMinsThai(totals[k])}`,
+            pct: (totals[k] / grandTotal) * 100,
+            color: COLOR_MAP[k]
+          }))
+      };
+    }
+
+    function renderNowHero(cfg, isViewingToday) {
+      const hero = document.getElementById('now-hero');
+      const activeItem = isViewingToday ? cfg.items.find(item => isNowInRange(item.start, item.end)) : null;
+      if (!activeItem) {
+        hero.hidden = true;
+        return;
+      }
+      const checked = !!state.checked[activeItem.id];
+      const rem = remainingMinutes(activeItem.end);
+      const content = activeItem.isWorkout ? WORKOUT_PLANS[state.energy] : activeItem;
+
+      hero.hidden = false;
+      hero.innerHTML = `
+        <div style="min-width:0;flex:1">
+          <div class="now-hero-meta">
+            <span class="now-pill"><span class="now-dot"></span>ตอนนี้</span>
+            <span class="mono nowrap" style="color:var(--primary);font-weight:700">${activeItem.start} – ${activeItem.end}</span>
+            <span class="nowrap" style="color:var(--muted)">• เหลืออีก ${formatMinsThai(rem)}</span>
+          </div>
+          <div class="now-hero-title">${content.title}</div>
+          <div class="now-hero-time">${activeItem.tag} (${activeItem.duration})</div>
+        </div>
+        <button id="now-check-btn" type="button" class="now-btn ${checked ? 'done' : ''}">
+          ${checked ? 'เสร็จแล้ว ✓' : 'ติ๊กเสร็จตอนนี้'}
+        </button>
+      `;
+
+      document.getElementById('now-check-btn').addEventListener('click', () => {
+        state.checked[activeItem.id] = !checked;
+        saveState();
+        render();
+      });
     }
 
     function updateClock() {
+      // Auto-reset if midnight passed while tab stayed open
+      if (state.lastDate !== getTodayKey()) {
+        state.checked = {};
+        state.lastDate = getTodayKey();
+        state.activeDay = detectTodayMode();
+        saveState();
+        render();
+        return;
+      }
       const now = new Date();
       const dateStr = now.toLocaleDateString('th-TH', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
       const timeStr = now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
@@ -934,10 +1337,12 @@
       } else {
         label.textContent = '';
       }
+      renderNowHero(cfg, isViewingToday);
     }
 
     function render() {
       const cfg = DAY_CONFIG[state.activeDay];
+      const isViewingToday = state.activeDay === detectTodayMode();
 
       document.getElementById('mode-subtitle').innerHTML = cfg.subtitle
         .split(' • ')
@@ -950,20 +1355,27 @@
         tab.classList.toggle('active', active);
       });
 
-      document.getElementById('breakdown-bar').innerHTML = cfg.breakdown.map(seg =>
+      // Accurate dynamic 24h/cycle breakdown
+      const bd = computeBreakdown(cfg.items);
+      document.getElementById('breakdown-title').textContent = `สัดส่วนเวลา (${formatMinsThai(bd.grandTotal)})`;
+      document.getElementById('breakdown-bar').innerHTML = bd.segments.map(seg =>
         `<div style="height:100%;width:${seg.pct}%;background:${seg.color}" title="${seg.label}"></div>`
       ).join('');
-
-      document.getElementById('breakdown-legend').innerHTML = cfg.breakdown.map(seg =>
+      document.getElementById('breakdown-legend').innerHTML = bd.segments.map(seg =>
         `<span class="legend-item"><span class="swatch" style="background:${seg.color}"></span>${seg.label}</span>`
       ).join('');
 
+      // Progress
       const total = cfg.items.length;
       const done = cfg.items.filter(i => state.checked[i.id]).length;
       const pct = Math.round((done / total) * 100);
       document.getElementById('progress-text').textContent = `${done} / ${total} รายการ (${pct}%)`;
-      document.getElementById('progress-bar').style.width = `${pct}%`;
+      const fill = document.getElementById('progress-bar');
+      fill.style.width = `${pct}%`;
+      fill.classList.toggle('complete', done === total);
+      document.getElementById('celebrate-banner').hidden = done !== total;
 
+      // Energy buttons
       document.querySelectorAll('.energy-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.energy === state.energy);
       });
@@ -985,30 +1397,59 @@
         });
       });
 
+      // Schedule Cards
       const listEl = document.getElementById('schedule-list');
       const visibleItems = state.filter === 'all' ? cfg.items : cfg.items.filter(i => i.category === state.filter);
-      const isViewingToday = state.activeDay === detectTodayMode();
 
       listEl.innerHTML = visibleItems.map(item => {
         const checked = !!state.checked[item.id];
         const active = isViewingToday && isNowInRange(item.start, item.end);
         const content = item.isWorkout ? WORKOUT_PLANS[state.energy] : item;
+        const expanded = !!state.expanded[item.id] || !!item.isWorkout;
+        const color = COLOR_MAP[item.colorKey] || 'var(--border)';
+
+        const timerHTML = item.isWorkout ? `
+          <div class="timer-box">
+            <div class="timer-left">
+              <span id="timer-display" class="timer-display mono">${formatTimer(timer.remaining)}</span>
+              <span id="timer-status" class="timer-status">พร้อมเริ่ม</span>
+            </div>
+            <div class="timer-actions">
+              <button id="timer-start-btn" type="button" class="timer-btn primary">เริ่มจับเวลา</button>
+              <button id="timer-reset-btn" type="button" class="timer-btn">รีเซ็ต</button>
+            </div>
+          </div>
+        ` : '';
 
         return `
-          <label class="item ${active ? 'is-active' : ''} ${checked ? 'is-checked' : ''}">
-            <input type="checkbox" data-id="${item.id}" ${checked ? 'checked' : ''} />
+          <div class="item ${active ? 'is-active' : ''} ${checked ? 'is-checked' : ''}" style="--item-color:${color}">
+            <input type="checkbox" id="cb-${item.id}" data-id="${item.id}" ${checked ? 'checked' : ''} aria-label="${content.title}" />
             <div class="item-body">
-              <div class="item-meta">
-                <span class="time-range mono">${item.start} – ${item.end}</span>
-                <span class="tag">${item.tag}</span>
-                <span class="duration">(${item.duration})</span>
-                ${active ? `<span class="now-badge">• กำลังอยู่ในช่วงนี้</span>` : ''}
+              <div class="item-top">
+                <div style="min-width:0;flex:1">
+                  <div class="item-meta">
+                    <span class="time-range mono">${item.start} – ${item.end}</span>
+                    <span class="tag">${item.tag}</span>
+                    <span class="duration">(${item.duration})</span>
+                    ${active ? `<span class="now-badge">• ตอนนี้</span>` : ''}
+                  </div>
+                  <label for="cb-${item.id}" class="item-title">${content.title}</label>
+                </div>
+                ${item.isWorkout ? '' : `
+                  <button type="button" class="expand-btn" data-expand="${item.id}" aria-expanded="${expanded}">
+                    ${expanded ? 'ซ่อน' : 'ดูทริค'}
+                  </button>
+                `}
               </div>
-              <div class="item-title">${content.title}</div>
-              <p class="item-desc">${content.desc}</p>
-              <p class="item-tip">💡 ${content.tip}</p>
+              ${timerHTML}
+              ${expanded ? `
+                <div class="item-details">
+                  <p class="item-desc">${content.desc}</p>
+                  <p class="item-tip">💡 ${content.tip}</p>
+                </div>
+              ` : ''}
             </div>
-          </label>
+          </div>
         `;
       }).join('');
 
@@ -1019,6 +1460,21 @@
           render();
         });
       });
+
+      listEl.querySelectorAll('.expand-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const id = e.currentTarget.dataset.expand;
+          state.expanded[id] = !state.expanded[id];
+          saveState();
+          render();
+        });
+      });
+
+      const startBtn = document.getElementById('timer-start-btn');
+      const resetTimerBtn = document.getElementById('timer-reset-btn');
+      if (startBtn) startBtn.addEventListener('click', toggleTimer);
+      if (resetTimerBtn) resetTimerBtn.addEventListener('click', resetTimer);
+      updateTimerDOM();
 
       document.getElementById('daily-note').value = state.notes[state.activeDay] || '';
 
