@@ -4,11 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="description" content="ตารางเวลาใช้ชีวิตประจำวัน แยกวันเรียน วันเสาร์ และวันอาทิตย์ พร้อมเช็กลิสต์ ตัวจับเวลาออกกำลังกาย และตัวเลือกความหนัก" />
-  <meta name="theme-color" content="#4f46e5" id="theme-color-meta" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="color-scheme" content="dark" />
 
   <!-- Mobile Web App / Add to Home Screen -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ตารางเวลา" />
   <meta name="mobile-web-app-capable" content="yes" />
 
@@ -25,58 +26,7 @@
 
   <style>
     :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --card-hover: #f1f5f9;
-      --border: #e2e8f0;
-      --border-subtle: #edf2f7;
-      --fg: #0f172a;
-      --muted: #64748b;
-      --placeholder: #94a3b8;
-      --primary: #4f46e5;
-      --primary-hover: #4338ca;
-      --primary-fg: #ffffff;
-      --primary-soft: rgba(79, 70, 229, 0.09);
-      --success: #059669;
-      --success-soft: rgba(16, 185, 129, 0.12);
-      --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
-
-      --c-sleep: #6366f1;
-      --c-study: #0ea5e9;
-      --c-routine: #94a3b8;
-      --c-partner: #ec4899;
-      --c-workout: #10b981;
-      --c-relax: #f59e0b;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        --bg: #0b1120;
-        --card: #131c31;
-        --card-hover: #1a2640;
-        --border: #24324d;
-        --border-subtle: #1c2840;
-        --fg: #f1f5f9;
-        --muted: #94a3b8;
-        --placeholder: #64748b;
-        --primary: #818cf8;
-        --primary-hover: #a5b4fc;
-        --primary-fg: #0f172a;
-        --primary-soft: rgba(129, 140, 248, 0.14);
-        --success: #34d399;
-        --success-soft: rgba(52, 211, 153, 0.14);
-        --shadow: 0 1px 3px rgba(0, 0, 0, 0.28), 0 6px 16px rgba(0, 0, 0, 0.18);
-
-        --c-sleep: #818cf8;
-        --c-study: #38bdf8;
-        --c-routine: #64748b;
-        --c-partner: #f472b6;
-        --c-workout: #34d399;
-        --c-relax: #fbbf24;
-      }
-    }
-
-    :root[data-theme="dark"] {
+      color-scheme: dark;
       --bg: #0b1120;
       --card: #131c31;
       --card-hover: #1a2640;
@@ -846,7 +796,6 @@
         <p id="mode-subtitle" class="subtitle"></p>
       </div>
       <div class="header-actions">
-        <button id="theme-toggle" class="btn-ghost btn-icon" type="button" title="สลับโหมดสว่าง/มืด" aria-label="สลับโหมดสว่าง/มืด">🌓</button>
         <button id="reset-btn" class="btn-ghost" type="button">รีเซ็ตติ๊กหน้านี้</button>
       </div>
     </header>
@@ -1075,7 +1024,6 @@
         energy: 'medium',
         filter: 'all',
         notes: {},
-        theme: 'auto',
         expanded: {}
       };
       try {
@@ -1090,7 +1038,6 @@
             energy: parsed.energy || 'medium',
             filter: parsed.filter || 'all',
             notes: parsed.notes || {},
-            theme: parsed.theme || 'auto',
             expanded: parsed.expanded || {}
           };
         }
@@ -1198,28 +1145,6 @@
       timer.done = false;
       timer.remaining = WORKOUT_SECONDS;
       updateTimerDOM();
-    }
-
-    function applyTheme() {
-      const root = document.documentElement;
-      const btn = document.getElementById('theme-toggle');
-      const meta = document.getElementById('theme-color-meta');
-      if (state.theme === 'dark') {
-        root.setAttribute('data-theme', 'dark');
-        btn.textContent = '🌙';
-        btn.title = 'โหมดมืด (แตะเพื่อสลับ)';
-        meta.setAttribute('content', '#0b1120');
-      } else if (state.theme === 'light') {
-        root.setAttribute('data-theme', 'light');
-        btn.textContent = '☀️';
-        btn.title = 'โหมดสว่าง (แตะเพื่อสลับ)';
-        meta.setAttribute('content', '#f8fafc');
-      } else {
-        root.removeAttribute('data-theme');
-        btn.textContent = '🌓';
-        btn.title = 'ตามระบบเครื่อง (แตะเพื่อสลับ)';
-        meta.setAttribute('content', '#4f46e5');
-      }
     }
 
     function timeToMinutes(hhmm) {
@@ -1478,7 +1403,6 @@
 
       document.getElementById('daily-note').value = state.notes[state.activeDay] || '';
 
-      applyTheme();
       updateClock();
     }
 
@@ -1497,13 +1421,6 @@
         saveState();
         render();
       });
-    });
-
-    document.getElementById('theme-toggle').addEventListener('click', () => {
-      const order = ['auto', 'light', 'dark'];
-      state.theme = order[(order.indexOf(state.theme) + 1) % order.length];
-      saveState();
-      applyTheme();
     });
 
     document.getElementById('reset-btn').addEventListener('click', () => {

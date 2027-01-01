@@ -4,8 +4,8 @@
   "description": "เช็กลิสต์ตารางเวลาประจำวัน แยกวันเรียน เสาร์ และอาทิตย์ พร้อมตัวเลือกความหนักออกกำลังกาย",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#4f46e5",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
   "lang": "th",
   "icons": [
     {
